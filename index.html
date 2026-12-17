@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConsentChain Bank</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f4;
+            color: #24332c;
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            padding: 22px 8%;
+            border-bottom: 1px solid #dce4dd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #123f32;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #b28b4b;
+        }
+
+        .hero {
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .tag {
+            color: #b28b4b;
+            letter-spacing: 3px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: 48px;
+            margin: 20px 0;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #68766e;
+            font-size: 18px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #123f32;
+            color: white;
+            padding: 13px 28px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 55px 8%;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-family: Georgia, serif;
+            font-size: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border: 1px solid #dce4dd;
+            border-radius: 10px;
+        }
+
+        .card h3 {
+            color: #123f32;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #68766e;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #dce4dd;
+            color: #68766e;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 34px;
+            }
+
+            .hero {
+                padding: 70px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">CONSENTCHAIN <span>BANK</span></div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="tag">DATA PRIVACY AND SECURITY</div>
+
+            <h1>Your Data. Your Permission. Your Control.</h1>
+
+            <p>
+                ConsentChain Bank is a blockchain-based financial
+                data permission management platform that gives
+                individuals control over who accesses their
+                personal financial information.
+            </p>
+
+            <a href="#about" class="button">Explore Our Project</a>
+        </div>
+
+        <section id="about">
+            <h2>About ConsentChain</h2>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Secure Permissions</h3>
+                    <p>
+                        Users can approve or reject requests
+                        for access to their financial information.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Time-Limited Access</h3>
+                    <p>
+                        Users can decide how long an organisation
+                        is allowed to access their data.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Blockchain Records</h3>
+                    <p>
+                        Blockchain can maintain tamper-resistant
+                        records of permission-related activities.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>User Control</h3>
+                    <p>
+                        Users can review permissions and withdraw
+                        access through the platform.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Technology Stack</h2>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Python & Flask</h3>
+                    <p>Backend development and application logic.</p>
+                </div>
+
+                <div class="card">
+                    <h3>HTML & CSS</h3>
+                    <p>Frontend design and user interface.</p>
+                </div>
+
+                <div class="card">
+                    <h3>SQLite</h3>
+                    <p>Database management and storage.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Blockchain</h3>
+                    <p>Permission records and data integrity.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        ConsentChain Bank | Financial Data Permission Management
+        <br>
+        Academic Hackathon Project
+    </footer>
+
+</body>
+</html>
