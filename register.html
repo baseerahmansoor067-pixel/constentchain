@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Account | ConsentChain{% endblock %}
+
+{% block content %}
+
+<div class="auth-layout">
+
+    <div class="auth-intro">
+        <p class="eyebrow">CONSENTCHAIN BANK</p>
+        <h1>Your financial data. Your permission. Your control.</h1>
+        <p>
+            A financial data permission platform
+            designed to give customers control
+            over information sharing.
+        </p>
+    </div>
+
+    <div class="auth-card">
+        <h2>Create your account</h2>
+        <p class="muted">Register to access ConsentChain.</p>
+
+        <form method="POST">
+
+            <label>Full name / Organisation name</label>
+            <input type="text" name="name" required>
+
+            <label>Email address</label>
+            <input type="email" name="email" required>
+
+            <label>Account type</label>
+            <select name="role" required>
+                <option value="">Select account type</option>
+                <option value="customer">Customer</option>
+                <option value="organization">Organisation</option>
+            </select>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   minlength="8" required>
+
+            <label>Confirm password</label>
+            <input type="password" name="confirm_password"
+                   minlength="8" required>
+
+            <button class="primary-button" type="submit">
+                Create account
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            Already registered?
+            <a href="{{ url_for('login') }}">Sign in</a>
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+
+{% extends "base.html" %}
+
+{% block title %}Sign In | ConsentChain{% endblock %}
+
+{% block content %}
+
+<div class="auth-layout">
+
+    <div class="auth-intro">
+        <p class="eyebrow">CONSENTCHAIN BANK</p>
+
+        <h1>Your financial data. Your permission. Your control.</h1>
+
+        <p>
+            Manage financial data permissions,
+            review access requests and maintain
+            transparency over information sharing.
+        </p>
+    </div>
+
+    <div class="auth-card">
+
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in to your account.</p>
+
+        <form method="POST">
+
+            <label>Email address</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <button class="primary-button" type="submit">
+                Sign in
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Create one</a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

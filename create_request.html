@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Access Request | ConsentChain{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-heading">
+    <p class="eyebrow">ORGANISATION PORTAL</p>
+    <h1>Request customer access</h1>
+    <p class="muted">
+        Specify the financial information you need and why you need it.
+    </p>
+</div>
+
+<div class="panel">
+    <h2>New access request</h2>
+
+    <form method="POST">
+
+        <label>Customer email address</label>
+        <input
+            type="email"
+            name="customer_email"
+            placeholder="Enter registered customer email"
+            required
+        >
+
+        <label>Financial information requested</label>
+        <select name="data_requested" required>
+            <option value="">Select information</option>
+            <option value="Account balance">Account balance</option>
+            <option value="Transaction history">Transaction history</option>
+            <option value="Income details">Income details</option>
+            <option value="Account statement">Account statement</option>
+        </select>
+
+        <label>Purpose of access</label>
+        <textarea
+            name="purpose"
+            placeholder="Explain why you need this information"
+            required
+        ></textarea>
+
+        <label>Requested permission duration</label>
+        <select name="duration_days" required>
+            <option value="">Select duration</option>
+            <option value="1">1 day</option>
+            <option value="7">7 days</option>
+            <option value="30">30 days</option>
+        </select>
+
+        <button type="submit" class="primary-button">
+            Submit access request
+        </button>
+
+    </form>
+</div>
+
+{% endblock %}

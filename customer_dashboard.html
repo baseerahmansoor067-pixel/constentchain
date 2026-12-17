@@ -1,0 +1,169 @@
+
+{% extends "base.html" %}
+
+{% block title %}Customer Dashboard | ConsentChain{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-heading">
+    <p class="eyebrow">CUSTOMER PORTAL</p>
+    <h1>Welcome, {{ user.name }}</h1>
+    <p class="muted">
+        Manage permissions for your financial information.
+    </p>
+</div>
+
+<!-- Statistics -->
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <span>Active permissions</span>
+        <h2>{{ active_count }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <span>Pending requests</span>
+        <h2>{{ pending_count }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <span>Withdrawn permissions</span>
+        <h2>{{ withdrawn_count }}</h2>
+    </div>
+
+</div>
+
+<!-- Financial Data Permissions -->
+<div class="section-card">
+
+    <h2>Financial data permissions</h2>
+
+    {% if requests %}
+
+        {% for req in requests %}
+
+            <div class="request-card">
+
+                <h3>{{ req.data_requested }}</h3>
+
+                <p>
+                    <strong>Organization ID:</strong>
+                    {{ req.organization_id }}
+                </p>
+
+                <p>
+                    <strong>Purpose:</strong>
+                    {{ req.purpose }}
+                </p>
+
+                <p>
+                    <strong>Duration:</strong>
+                    {{ req.duration_days }} days
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ req.status|capitalize }}
+                </p>
+
+                <!-- Pending Request -->
+                {% if req.status == "pending" %}
+
+                    <form method="POST"
+                          action="{{ url_for(
+                              'respond_to_request',
+                              request_id=req.id,
+                              action='approve'
+                          ) }}">
+
+                        <button type="submit">
+                            Approve Request
+                        </button>
+
+                    </form>
+
+                    <form method="POST"
+                          action="{{ url_for(
+                              'respond_to_request',
+                              request_id=req.id,
+                              action='reject'
+                          ) }}">
+
+                        <button type="submit">
+                            Reject Request
+                        </button>
+
+                    </form>
+
+                <!-- Approved Permission -->
+                {% elif req.status == "approved" %}
+
+                    <form method="POST"
+                          action="{{ url_for(
+                              'withdraw_consent',
+                              request_id=req.id
+                          ) }}">
+
+                        <button type="submit">
+                            Withdraw Permission
+                        </button>
+
+                    </form>
+
+                {% elif req.status == "withdrawn" %}
+
+                    <p>Permission has been withdrawn.</p>
+
+                {% elif req.status == "rejected" %}
+
+                    <p>Request was rejected.</p>
+
+                {% endif %}
+
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-state">
+            <h3>No requests yet</h3>
+            <p>
+                Organization access requests will appear here.
+            </p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+<!-- Recent Activity -->
+<div class="section-card">
+
+    <h2>Recent activity</h2>
+
+    {% if requests %}
+
+        {% for req in requests %}
+
+            <p>
+                {{ req.data_requested }}
+                -
+                {{ req.status|capitalize }}
+            </p>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="muted">
+            Your consent history will appear here.
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

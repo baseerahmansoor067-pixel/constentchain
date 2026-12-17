@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block title %}Organisation Dashboard | ConsentChain{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-heading">
+    <p class="eyebrow">ORGANISATION PORTAL</p>
+    <h1>Welcome, {{ user.name }}</h1>
+    <p>Logged-in Organization ID: {{ user.id }}</p>
+    <p class="muted">
+        Manage customer financial data access requests.
+    </p>
+</div>
+
+</div>
+
+<a href="{{ url_for('create_request') }}"
+   class="primary-button"
+   style="display:inline-block; width:auto; text-decoration:none;">
+    + Create access request
+</a>
+
+<div class="stats-grid">
+
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <span>Total requests</span>
+        <h2>0</h2>
+    </div>
+
+    <div class="stat-card">
+        <span>Approved requests</span>
+        <h2>0</h2>
+    </div>
+
+    <div class="stat-card">
+        <span>Pending requests</span>
+        <h2>0</h2>
+    </div>
+
+</div>
+
+<div class="section-card">
+    <h2>Customer access requests</h2>
+
+    <div class="empty-state">
+        <h3>No requests submitted</h3>
+        <p>Your requests will appear here.</p>
+    </div>
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ConsentChain Bank{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="{{ url_for('home') }}">
+        CONSENTCHAIN <span>BANK</span>
+    </a>
+
+    {% if current_user.is_authenticated %}
+    <div class="header-right">
+        <span>{{ current_user.name }}</span>
+
+        <form action="{{ url_for('logout') }}" method="POST">
+            <button class="logout-button" type="submit">Sign out</button>
+        </form>
+    </div>
+    {% endif %}
+</header>
+
+<main class="page-container">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<footer>
+    ConsentChain Bank · Financial Data Permission Management
+</footer>
+
+</body>
+</html>
+
